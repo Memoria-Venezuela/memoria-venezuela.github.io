@@ -22,3 +22,28 @@ Para proponer la inclusión o revisión de un caso, procure aportar la mayor par
 Envíe los antecedentes verificados a este correo: timorsapientia@proton.me, indicando en el asunto: «Registro de víctima».
 
 Por seguridad y resguardo, no incluya información sensible ni datos de contacto propios o de terceros —domicilios, centros de trabajo, documentos de identidad o referencias familiares—; limite el envío exclusivamente a los cuatro puntos señalados. Si es posible, elimine metadatos antes de adjuntar archivos, considere el uso de cifrado PGP; y censure información que lo pueda comprometer.
+
+## Estructura del sitio
+
+El sitio es estático y se publica directamente desde GitHub Pages:
+
+- `index.html`: estructura y contenido base de la página.
+- `assets/css/styles.css`: estilos y diseño.
+- `assets/js/app.js`: interfaz, búsqueda, filtros y fichas.
+- `data/cases.json`: registros del memorial.
+
+### Añadir o editar registros
+
+Edite `data/cases.json` como una lista JSON. Cada objeto debe tener un `id` único y puede incluir estos campos:
+
+| Campo | Descripción |
+| --- | --- |
+| `id` | Identificador único, por ejemplo `m-05`. |
+| `apellidos`, `nombres`, `nombre` | Apellidos, nombres y nombre completo. |
+| `nacimiento`, `fallecimiento` | Fechas en formato `AAAA-MM-DD`. |
+| `estado`, `lugar` | Estado y lugar relacionado con el caso. |
+| `ocupacion`, `causaMuerte`, `evento` | Datos descriptivos del registro. |
+| `verificacion`, `resumen`, `fuente` | Estado, contexto y fuentes documentales. |
+| `foto` | URL de una fotografía, si está disponible. |
+
+Use comillas dobles en claves y valores, separe los objetos con comas y no agregue una coma después del último objeto. El sitio descarga y valida el archivo al abrirse; para probarlo localmente, sírvalo por HTTP (por ejemplo, `python3 -m http.server`) en vez de abrir `index.html` directamente.
