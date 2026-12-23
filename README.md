@@ -27,10 +27,14 @@ Por seguridad y resguardo, no incluya información sensible ni datos de contacto
 
 El sitio es estático y se publica directamente desde GitHub Pages:
 
-- `index.html`: estructura y contenido base de la página.
+- `index.html`: redirección de `/` a la portada según el idioma del navegador.
+- `_layouts/site.html`: estructura compartida para las páginas localizadas.
+- `es/` y `en/`: entradas Jekyll que generan las páginas en español e inglés.
 - `assets/css/styles.css`: estilos y diseño.
 - `assets/js/app.js`: interfaz, búsqueda, filtros y fichas.
 - `data/cases.json`: registros del memorial.
+
+Las rutas públicas son `/es/`, `/es/acerca/`, `/en/` y `/en/about/`. El prefijo de idioma de la URL determina el idioma mostrado; las rutas antiguas con parámetros como `?pagina=acerca-del-sitio` no se conservan.
 
 ### Añadir o editar registros
 

@@ -1385,18 +1385,14 @@
 
       const LangStorage = {
         detectByLocation() {
+          const pathLanguage = /^\/(es|en)(?:\/|$)/i.exec(window.location.pathname);
+          if (pathLanguage) return pathLanguage[1].toLowerCase();
+
           try {
             const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
             if (saved === "es" || saved === "en") return saved;
           } catch {
             // Ignorar si localStorage no está disponible.
-          }
-          try {
-            const params = new URLSearchParams(window.location.search);
-            const langParam = (params.get("lang") || "").toLowerCase();
-            if (langParam === "es" || langParam === "en") return langParam;
-          } catch {
-            // Ignorar.
           }
           try {
             const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
@@ -1422,10 +1418,8 @@
 
       const UrlState = {
         readRoute() {
-          const params = new URLSearchParams(window.location.search);
-          const pageParam = (params.get("pagina") || "").toLowerCase();
-          const hash = (window.location.hash || "").toLowerCase();
-          if (pageParam === "acerca-del-sitio" || hash === "#acerca-del-sitio") {
+          const pathname = window.location.pathname.replace(/\/+$/, "/").toLowerCase();
+          if (pathname === "/es/acerca/" || pathname === "/en/about/") {
             return "acerca";
           }
           return "inicio";
@@ -1459,26 +1453,25 @@
           const url = new URL(window.location.href);
           const params = url.searchParams;
 
-          if (route === "acerca") {
-            params.set("pagina", "acerca-del-sitio");
-          } else {
-            params.delete("pagina");
-            if (state.q) params.set("q", state.q);
-            else params.delete("q");
+          if (state.q) params.set("q", state.q);
+          else params.delete("q");
 
-            if (state.estado) params.set("estado", state.estado);
-            else params.delete("estado");
+          if (state.estado) params.set("estado", state.estado);
+          else params.delete("estado");
 
-            if (state.orden && state.orden !== DEFAULT_STATE.orden) params.set("orden", state.orden);
-            else params.delete("orden");
+          if (state.orden && state.orden !== DEFAULT_STATE.orden) params.set("orden", state.orden);
+          else params.delete("orden");
 
-            if (state.caso) params.set("caso", state.caso);
-            else params.delete("caso");
-          }
+          if (state.caso) params.set("caso", state.caso);
+          else params.delete("caso");
+
+          params.delete("pagina");
+          url.pathname = route === "acerca"
+            ? (currentLang === "en" ? "/en/about/" : "/es/acerca/")
+            : `/${currentLang}/`;
           url.hash = "";
 
-          const queryStr = params.toString();
-          const nextUrl = queryStr ? `${url.pathname}?${queryStr}` : url.pathname;
+          const nextUrl = `${url.pathname}${url.search}`;
           const currentUrl = `${window.location.pathname}${window.location.search}`;
           if (nextUrl === currentUrl && !window.location.hash) return;
 
@@ -2722,6 +2715,7 @@
             const nextLang = btn.dataset.lang === "en" ? "en" : "es";
             currentLang = nextLang;
             LangStorage.write(currentLang);
+            UrlState.write(state, { mode: "push", route: currentRoute });
             setLangOpen(false, { returnFocus: true });
             applyLanguageUI();
             syncMenus();
@@ -2897,6 +2891,7 @@
           setGlobalMenuOpen(false);
           dom.searchDrawer.classList.remove("open");
           dom.searchToggle.setAttribute("aria-expanded", "false");
+          currentLang = LangStorage.detectByLocation();
           state = UrlState.read();
           currentRoute = UrlState.readRoute();
           applyLanguageUI();

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{% if page.lang == 'en' %}Documentary record of people who died under state responsibility in Venezuela since 1999.{% else %}Memorial Digital de las Víctimas de la Quinta República: registro documental de personas fallecidas bajo responsabilidad estatal en Venezuela desde 1999.{% endif %}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="{% if page.lang == 'en' %}en_US{% else %}es_VE{% endif %}" />
+  <meta property="og:title" content="{{ page.title }}" />
+  <meta property="og:description" content="Archivo cívico y memorial digital con búsqueda, filtros por estado y fichas documentales." />
+  <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/3/32/Manifestaci%C3%B3n_pidiendo_el_env%C3%ADo_de_ayuda_humanitaria_a_Venezuela_en_Caracas_26.jpg" />
+  <meta name="theme-color" content="#e7e4dc" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 32'%3E%3Cpath fill='%2316181c' d='M12 2C8.7 2 6 4.7 6 8c0 2.5 1.3 5.7 3 9.4L5.2 28.5l3.5 1.5L12 21.8l3.3 8.2 3.5-1.5L15 17.4c1.7-3.7 3-6.9 3-9.4 0-3.3-2.7-6-6-6zm0 3.4c1.4 0 2.6 1.2 2.6 2.6 0 1.8-.9 4.3-2.6 7.8-1.7-3.5-2.6-6-2.6-7.8 0-1.4 1.2-2.6 2.6-2.6z'/%3E%3C/svg%3E" />
+  <title>{{ page.title }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/styles.css' | relative_url }}" />
+</head>
+<body>
+  <a class="skip-link" id="skip-to-content" href="#main-content">Saltar al contenido principal</a>
+
+  <!-- Elemento genérico interno: Barra principal -->
+  <header id="site-header">
+    <div class="nav">
+      <h1 class="brand">
+        <a
+          class="brand-link"
+          id="brand-home-link"
+          href="{% if page.lang == 'en' %}/en/{% else %}/es/{% endif %}"
+          title="Ir al principio del memorial"
+          aria-label="Memorial Digital de las Víctimas de la Quinta República — Ir al principio"
+        >
+          <img
+            class="brand-ribbon"
+            src="https://upload.wikimedia.org/wikipedia/commons/0/0a/Black_Ribbon.svg"
+            alt=""
+            aria-hidden="true"
+            decoding="async"
+            referrerpolicy="no-referrer"
+          />
+          <span id="brand-title-text">Memorial Digital de las Víctimas de la Quinta República</span>
+        </a>
+      </h1>
+
+      <div class="nav-actions">
+        <div class="search-trigger-wrap" id="lang-trigger-wrap">
+          <button
+            type="button"
+            class="lang-trigger"
+            id="lang-toggle"
+            aria-label="Seleccionar idioma"
+            title="Idioma"
+            aria-expanded="false"
+            aria-controls="lang-popover"
+          >
+            <span id="lang-current-iso">ES</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
+
+          <div class="lang-popover marble-surface" id="lang-popover" role="region" aria-label="Idioma">
+            <ul class="global-menu-list" role="menu">
+              <li role="none">
+                <button type="button" class="global-menu-item" data-lang="es" role="menuitem">
+                  <span>ES — Español</span>
+                </button>
+              </li>
+              <li role="none">
+                <button type="button" class="global-menu-item" data-lang="en" role="menuitem">
+                  <span>EN — English</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="search-trigger-wrap" id="a11y-trigger-wrap">
+          <button
+            type="button"
+            class="search-trigger"
+            id="a11y-toggle"
+            aria-label="Funciones de accesibilidad"
+            title="Funciones de accesibilidad"
+            aria-expanded="false"
+            aria-controls="a11y-popover"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="1.5" fill="currentColor" stroke="none" />
+              <path d="M5 9.5h14" />
+              <path d="M12 9.5v4.5" />
+              <path d="M12 14l-3.5 6.5" />
+              <path d="M12 14l3.5 6.5" />
+            </svg>
+          </button>
+
+          <div class="a11y-popover marble-surface" id="a11y-popover" role="region" aria-label="Funciones de accesibilidad">
+            <div class="a11y-popover-body">
+              <h2 class="a11y-title" id="a11y-title">Accesibilidad</h2>
+              <button type="button" class="a11y-option" id="a11y-large-text" aria-pressed="false">
+                <span data-a11y-label="largeText">Texto ampliado</span>
+                <span class="a11y-state" data-state-label>No</span>
+              </button>
+              <button type="button" class="a11y-option" id="a11y-high-contrast" aria-pressed="false">
+                <span data-a11y-label="highContrast">Mayor contraste</span>
+                <span class="a11y-state" data-state-label>No</span>
+              </button>
+              <button type="button" class="a11y-option" id="a11y-underline-links" aria-pressed="false">
+                <span data-a11y-label="underlineLinks">Subrayar enlaces</span>
+                <span class="a11y-state" data-state-label>No</span>
+              </button>
+              <button type="button" class="a11y-option" id="a11y-reduced-motion" aria-pressed="false">
+                <span data-a11y-label="reducedMotion">Reducir movimiento</span>
+                <span class="a11y-state" data-state-label>No</span>
+              </button>
+              <button type="button" class="a11y-reset" id="a11y-reset">Restablecer ajustes</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="search-trigger-wrap">
+          <button
+            type="button"
+            class="search-trigger"
+            id="global-menu-toggle"
+            aria-label="Menú general"
+            title="Menú general"
+            aria-expanded="false"
+            aria-controls="global-menu-popover"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="4" y1="6.5" x2="20" y2="6.5" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17.5" x2="20" y2="17.5" />
+            </svg>
+          </button>
+
+          <div class="global-menu-popover marble-surface" id="global-menu-popover" role="region" aria-label="Menú general">
+            <ul class="global-menu-list" role="menu">
+              <li role="none">
+                <a
+                  class="global-menu-item"
+                  id="menu-home-link"
+                  href="{% if page.lang == 'en' %}/en/{% else %}/es/{% endif %}"
+                  role="menuitem"
+                >
+                  <span id="menu-home-label">Memorial</span>
+                </a>
+              </li>
+              <li role="none">
+                <a
+                  class="global-menu-item"
+                  id="menu-about-link"
+                  href="{% if page.lang == 'en' %}/en/about/{% else %}/es/acerca/{% endif %}"
+                  role="menuitem"
+                >
+                  <span id="menu-about-label">Acerca del sitio</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <div id="memorial-view" class="route-view">
+      <!-- Elemento genérico interno: Barra principal (banner cabecera) -->
+      <div class="hero-banner" id="hero-banner">
+        <img
+          class="hero-banner-img"
+          id="hero-banner-img"
+          src=""
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          referrerpolicy="no-referrer"
+        />
+        <div class="hero-banner-status is-loading" id="hero-banner-status" role="status" aria-live="polite">
+          <span id="hero-banner-status-text">Cargando fotografía del archivo…</span>
+          <button type="button" class="hero-banner-retry" id="hero-banner-retry" hidden>Reintentar</button>
+        </div>
+      </div>
+
+      <div class="counter-zone" id="counter-zone">
+        <div class="counter-strip">
+          <p id="counter-text" aria-live="polite" style="margin:0;">
+            <strong>0</strong> Nombres inscritos · <strong>0</strong> Estados
+          </p>
+
+          <div class="counter-search-wrap" id="search-trigger-wrap">
+            <button
+              type="button"
+              class="search-trigger"
+              id="search-toggle"
+              aria-label="Buscar y filtrar (atajo: / o Ctrl+K)"
+              title="Buscar y filtrar (/ o Ctrl+K)"
+              aria-expanded="false"
+              aria-controls="search-drawer"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="collapsible search-drawer" id="search-drawer" role="region" aria-label="Búsqueda y filtros">
+          <div class="collapsible-inner">
+            <div class="search-drawer-body">
+              <div class="search-field">
+                <label for="q" id="search-q-label">Búsqueda</label>
+                <div class="search-input-wrap">
+                  <input id="q" type="search" placeholder='Ej. "Juan Pablo", 2014-2019, 2010s o fuente:CIDH' autocomplete="off" />
+                  <div class="search-input-actions">
+                    <button type="button" class="search-clear-inline" id="btn-clear-q" aria-label="Borrar búsqueda">×</button>
+                    <button
+                      type="button"
+                      class="search-info-btn"
+                      id="btn-search-info"
+                      aria-label="Información técnica de búsqueda"
+                      title="Información técnica de búsqueda"
+                      aria-expanded="false"
+                      aria-controls="search-info-popover"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <line x1="12" y1="10.5" x2="12" y2="16" />
+                        <circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="search-info-popover marble-surface" id="search-info-popover" role="region" aria-label="Información técnica de búsqueda">
+                  <div id="search-info-copy"><strong>El buscador soporta:</strong><br>• Frases entre comillas<br>• Rangos (2014-2019)<br>• Décadas (2010s)<br>• Prefijos "fuente:" y "estado:" ⤵️<br>(Coincidencia exacta de estado)<br><br>Los prefijos "ano:", "desde:" y "hasta:" evalúan fallecimiento; Rangos y Décadas revisan nacimiento o fallecimiento.<br><br>Atajo: / o Ctrl+K</div>
+                  <div class="search-metrics" id="search-metrics">Décadas: — · Fuentes: —</div>
+                </div>
+              </div>
+              <div class="search-field">
+                <span class="search-field-label" id="estado-label">Estado</span>
+                <div class="site-menu" id="state-menu">
+                  <button
+                    type="button"
+                    class="site-menu-btn"
+                    id="state-menu-toggle"
+                    aria-labelledby="estado-label state-menu-value"
+                    aria-expanded="false"
+                    aria-controls="state-menu-panel"
+                  >
+                    <span id="state-menu-value">Todos los estados</span>
+                    <svg class="site-menu-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div class="site-menu-panel collapsible" id="state-menu-panel" aria-labelledby="estado-label">
+                    <div class="collapsible-inner">
+                      <div class="site-menu-filter-wrap">
+                        <input type="search" class="site-menu-filter" id="state-menu-filter" placeholder="Filtrar estado..." autocomplete="off" aria-label="Filtrar lista de estados" />
+                      </div>
+                      <ul class="site-menu-list" id="state-menu-list" role="listbox" aria-labelledby="estado-label"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="search-field">
+                <span class="search-field-label" id="orden-label">Orden</span>
+                <div class="site-menu" id="order-menu">
+                  <button
+                    type="button"
+                    class="site-menu-btn"
+                    id="order-menu-toggle"
+                    aria-labelledby="orden-label order-menu-value"
+                    aria-expanded="false"
+                    aria-controls="order-menu-panel"
+                  >
+                    <span id="order-menu-value">Alfabético (A–Z)</span>
+                    <svg class="site-menu-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </button>
+                  <div class="site-menu-panel collapsible" id="order-menu-panel" aria-labelledby="orden-label">
+                    <div class="collapsible-inner">
+                      <ul class="site-menu-list" id="order-menu-list" role="listbox" aria-labelledby="orden-label"></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="search-meta-row">
+                <div class="search-meta-top">
+                  <span id="popover-count">0 resultados</span>
+                  <span class="search-status" id="search-status" aria-live="polite"></span>
+                </div>
+                <div class="search-chips-wrap collapsible" id="active-chips-wrap">
+                  <div class="collapsible-inner">
+                    <div class="search-chips" id="active-chips" aria-live="polite"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="search-actions">
+                <button type="button" id="btn-clear">Limpiar</button>
+                <button type="button" id="btn-apply">Aplicar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Elemento genérico interno: Lista de Registros -->
+      <section id="monumento" class="ensemble" aria-label="Pilar de los caídos">
+        <div class="monolith">
+          <div class="shaft animate-items" id="shaft" role="list">
+            <svg class="shaft-outline" id="shaft-outline" viewBox="0 0 780 300" preserveAspectRatio="none" aria-hidden="true">
+              <path class="shaft-outline-path" id="shaft-outline-path" d="M 26 1 L 754 1 L 779 26 L 779 300 M 1 300 L 1 26 L 26 1" />
+            </svg>
+          </div>
+
+          <div class="pedestal marble-black" id="pedestal-text">
+            Seleccione un nombre para abrir su ficha.
+          </div>
+        </div>
+
+        <!-- Elemento genérico interno: Tarjeta de Identificación -->
+        <section id="fichas-abiertas" class="dossier-panel" aria-label="Ficha abierta"></section>
+      </section>
+    </div>
+
+    <section
+      id="acerca-view"
+      class="subpage-view route-view"
+      aria-labelledby="acerca-title"
+      hidden
+      inert
+    >
+      <article class="subpage-card marble-surface">
+        <div class="subpage-topbar">
+          <h2 class="subpage-breadcrumb" id="acerca-title" tabindex="-1">Acerca del sitio</h2>
+          <a class="subpage-back-btn" id="about-back-link" href="{% if page.lang == 'en' %}/en/{% else %}/es/{% endif %}">
+            <span id="about-back-label">← Volver al principio</span>
+          </a>
+        </div>
+
+        <div class="subpage-body" id="about-body">
+          <p>
+            Este memorial busca documentar de forma integral a las personas fallecidas bajo responsabilidad directa del Estado venezolano —mediante represión, negligencia y otros mecanismos de coacción— durante el período de la crisis sociopolítica y económica desde 1999 hasta la actualidad, como ejercicio de memoria histórica y dignidad cívica para con la nación venezolana y el mundo libre.
+          </p>
+          <p>
+            El proyecto fue impulsado de manera anónima por estudiantes de la Facultad de Ciencias Jurídicas y Políticas de la Universidad de Los Andes (FACIJUP • ULA) en Mérida, Venezuela. Carece de fines de lucro y no recibe respaldo económico, editorial y político de partidos, organizaciones no gubernamentales, particulares, instituciones ni entidades externas y/o internas.
+          </p>
+          <p class="subpage-privacy">
+            Esta plataforma recae en la jurisdicción de normativa de privacidad en la que su servidor de alojamiento se rige (California Privacy Act), por ende, no recopila la sig. información:
+           <br><br>
+            • Datos personales<br>• Cookies de seguimiento<br>• Telemetría
+          </p>
+        </div>
+
+        <section class="subpage-section" aria-labelledby="requisitos-title">
+          <h3 class="subpage-subtitle" id="requisitos-title">Solicitud de registros</h3>
+          <p id="about-req-intro">
+            Para proponer la inclusión o revisión de un caso, se pide favorablemente aportar la mayoría posible de los siguientes datos básicos:
+          </p>
+          <ol class="requirements-list" id="about-req-list">
+            <li class="requirements-item">
+              <span class="requirements-num">01</span>
+              <span class="requirements-text"><strong>Nombre(s) y apellido(s)</strong></span>
+            </li>
+            <li class="requirements-item">
+              <span class="requirements-num">02</span>
+              <span class="requirements-text"><strong>Fecha y lugar de nacimiento/defunción</strong></span>
+            </li>
+            <li class="requirements-item">
+              <span class="requirements-num">03</span>
+              <span class="requirements-text"><strong>Fotografía de la persona</strong></span>
+            </li>
+            <li class="requirements-item">
+              <span class="requirements-num">04</span>
+              <span class="requirements-text"><strong>Documentación y/o reportes verificables</strong></span>
+            </li>
+          </ol>
+
+          <p id="about-send-copy">
+            Envíe los antecedentes verificados a éste correo descentralizado
+            <a class="submission-email" href="mailto:timorsapientia@proton.me?subject=Registro%20de%20V%C3%ADctima">timorsapientia@proton.me</a>; luego indique en el asunto: &laquo;Registro de Víctima&raquo;.
+          </p>
+          <p id="about-safety-copy">
+            Por seguridad y resguardo, no incluya información sensible ni datos de contacto propios o de terceros —como domicilios, centros de trabajo, documentos de identidad o referencias familiares—; limite el envío exclusivamente a los cuatro puntos señalados.
+          </p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    De venezolanos por su país.
+  </footer>
+
+  {{ content }}
+
+  <script src="{{ '/assets/js/app.js' | relative_url }}" defer></script>
+</body>
+</html>
